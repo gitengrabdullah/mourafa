@@ -3,29 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Mourafa Tea | Premium Tea Experience</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
 <script>
 tailwind.config = {
-theme: {
-extend: {
-fontFamily: {
-display: ['Cinzel', 'serif'],
-body: ['Inter', 'sans-serif'],
-},
-colors: {
-mourafa: {
-900: '#0b0b0b',
-800: '#1a1a1a',
-700: '#2a2a2a',
-gold: '#c6a84f',
+theme:{
+extend:{
+colors:{
+mourafa:{
+900:'#0b0b0b',
+800:'#1a1a1a',
+700:'#2a2a2a',
+gold:'#c6a84f'
 }
+},
+fontFamily:{
+display:['Cinzel','serif'],
+body:['Inter','sans-serif']
 }
 }
 }
@@ -33,37 +30,37 @@ gold: '#c6a84f',
 </script>
 
 <style>
-.hero-gradient {
-background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%);
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:all .8s ease;
 }
 
-.reveal {
-opacity: 0;
-transform: translateY(40px);
-transition: all 0.8s ease;
+.reveal.active{
+opacity:1;
+transform:translateY(0);
 }
 
-.reveal.active {
-opacity: 1;
-transform: translateY(0);
+.card-hover{
+transition:.4s ease;
 }
 
-.card-hover {
-transition: all 0.4s ease;
-}
-.card-hover:hover {
-transform: translateY(-10px);
-box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+.card-hover:hover{
+transform:translateY(-10px);
 }
 </style>
 
 </head>
+
 <body class="bg-mourafa-900 text-white font-body overflow-x-hidden">
 
+
 <!-- NAVBAR -->
-<nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-mourafa-900">
+
 <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
 
+<!-- Logo -->
 <div class="flex items-center space-x-3">
 <div class="w-10 h-10 border-2 border-mourafa-gold rounded-full flex items-center justify-center">
 <span class="font-display text-mourafa-gold font-bold">M</span>
@@ -71,87 +68,128 @@ box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 <span class="font-display text-2xl tracking-widest">MOURAFA</span>
 </div>
 
-<div class="hidden md:flex space-x-8 items-center uppercase tracking-widest text-sm">
+
+<!-- Desktop Menu -->
+<div class="hidden md:flex flex-row space-x-8 uppercase tracking-widest text-sm items-center">
+
 <a href="#" class="hover:text-mourafa-gold transition">Home</a>
 <a href="#collections" class="hover:text-mourafa-gold transition">Collections</a>
 <a href="#about" class="hover:text-mourafa-gold transition">About</a>
-<a href="#contact" class="px-6 py-2 border border-mourafa-gold text-mourafa-gold hover:bg-mourafa-gold hover:text-black transition">Contact</a>
+
+<a href="#contact"
+class="px-6 py-2 border border-mourafa-gold text-mourafa-gold hover:bg-mourafa-gold hover:text-black transition">
+Contact
+</a>
+
 </div>
 
+
+<!-- Mobile Button -->
 <button id="mobile-btn" class="md:hidden">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M4 6h16M4 12h16M4 18h16"/>
 </svg>
 </button>
+
 </div>
 
-<div id="mobile-menu" class="hidden md:hidden bg-mourafa-800 border-t border-mourafa-700 p-6 space-y-4 uppercase text-sm tracking-widest">
-<a href="#">Home</a>
-<a href="#collections">Collections</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
+
+<!-- Mobile Menu (Vertical List) -->
+<div id="mobile-menu"
+class="hidden flex-col md:hidden bg-mourafa-800 border-t border-mourafa-700 p-6 space-y-4 uppercase text-sm tracking-widest">
+
+<a href="#" class="block hover:text-mourafa-gold transition">Home</a>
+<a href="#collections" class="block hover:text-mourafa-gold transition">Collections</a>
+<a href="#about" class="block hover:text-mourafa-gold transition">About</a>
+<a href="#contact" class="block hover:text-mourafa-gold transition">Contact</a>
+
 </div>
+
 </nav>
+
 
 <!-- HERO -->
 <section class="relative h-screen flex items-center justify-center text-center">
 
 <div class="absolute inset-0">
 <video autoplay muted loop playsinline class="w-full h-full object-cover">
-<source src="back1.mp4" type="video/mp4">
+<source src="back1.mp4">
 </video>
-<div class="hero-gradient absolute inset-0"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent"></div>
 </div>
 
 <div class="relative z-10 px-6 max-w-4xl mx-auto reveal">
-<p class="text-mourafa-gold tracking-[0.4em] text-sm mb-4">PREMIUM TEA</p>
+
+<p class="text-mourafa-gold tracking-[0.4em] text-sm mb-4">
+PREMIUM TEA
+</p>
+
 <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">
 Brewing the Future of Pure Tea Excellence
 </h1>
+
 <p class="text-gray-300 text-lg md:text-xl mb-8">
 From leaf to cup, we craft rich, natural flavors with timeless tradition.
 </p>
-<a href="collection.html" class="px-8 py-4 bg-mourafa-gold text-black font-semibold tracking-widest uppercase hover:bg-white transition">
+
+<a href="collection.html"
+class="px-8 py-4 bg-mourafa-gold text-black font-semibold tracking-widest uppercase hover:bg-white transition">
 Explore Collections
 </a>
+
 </div>
 
 </section>
 
+
 <!-- COLLECTIONS -->
 <section id="collections" class="py-24 bg-mourafa-900">
+
 <div class="max-w-7xl mx-auto px-6">
 
 <div class="text-center mb-16 reveal">
-<p class="text-mourafa-gold tracking-widest text-sm uppercase mb-2">Our Selection</p>
-<h2 class="font-display text-4xl md:text-5xl font-bold">Tea Collections</h2>
+<h2 class="font-display text-4xl md:text-5xl font-bold">
+Tea Collections
+</h2>
 </div>
+
 
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
 <div class="group relative overflow-hidden rounded-lg card-hover reveal">
-<img src="/Gengembre.jpg" class="h-96 w-full object-cover group-hover:scale-110 transition duration-700">
+<img src="Gengembre.jpg"
+class="h-96 w-full object-cover group-hover:scale-110 transition duration-700">
+
 <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+
 <div class="absolute bottom-0 p-6">
 <h3 class="font-display text-2xl">Gengembre</h3>
 </div>
 </div>
 
+
 <div class="group relative overflow-hidden rounded-lg card-hover reveal">
-<img src="Curcuma.jfif" class="h-96 w-full object-cover group-hover:scale-110 transition duration-700">
+<img src="Curcuma.jfif"
+class="h-96 w-full object-cover group-hover:scale-110 transition duration-700">
+
 <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+
 <div class="absolute bottom-0 p-6">
 <h3 class="font-display text-2xl">Curcuma</h3>
 </div>
 </div>
 
+
 <div class="group relative overflow-hidden rounded-lg card-hover reveal">
-<img src="Fenugrec.jfif" class="h-96 w-full object-cover group-hover:scale-110 transition duration-700">
+<img src="Fenugrec.jfif"
+class="h-96 w-full object-cover group-hover:scale-110 transition duration-700">
+
 <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+
 <div class="absolute bottom-0 p-6">
 <h3 class="font-display text-2xl">Fenugrec</h3>
 </div>
-
 </div>
 
 </div>
@@ -159,12 +197,17 @@ Explore Collections
 </div>
 </section>
 
+
 <!-- ABOUT -->
 <section id="about" class="py-24 bg-mourafa-800">
+
 <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
 
 <div class="reveal">
-<h2 class="font-display text-4xl font-bold mb-6 text-mourafa-gold">Inspiring the Love of Tea</h2>
+<h2 class="font-display text-4xl font-bold mb-6 text-mourafa-gold">
+Inspiring the Love of Tea
+</h2>
+
 <p class="text-gray-300 leading-relaxed">
 At Mourafa Tea, every leaf is selected with intention. Tea is more than a drink — it is ritual, balance, and connection to nature.
 </p>
@@ -175,50 +218,125 @@ At Mourafa Tea, every leaf is selected with intention. Tea is more than a drink 
 </div>
 
 </div>
+
 </section>
+
 
 <!-- CONTACT -->
 <section id="contact" class="py-24 bg-mourafa-900">
+
 <div class="max-w-3xl mx-auto px-6 text-center">
 
-<div class="mb-12 reveal">
-<p class="text-mourafa-gold tracking-widest text-sm uppercase mb-2">Connect</p>
-<h2 class="font-display text-4xl font-bold">Join Our Tea Circle</h2>
-</div>
+<h2 class="font-display text-4xl font-bold mb-12">
+Join Our Tea Circle
+</h2>
 
-<form class="space-y-6 reveal" onsubmit="event.preventDefault(); alert('Thank you. We will contact you soon.');">
-<input type="text" placeholder="Your Name" class="w-full bg-mourafa-800 border border-mourafa-700 px-4 py-3 rounded focus:border-mourafa-gold focus:outline-none">
-<input type="email" placeholder="Email Address" class="w-full bg-mourafa-800 border border-mourafa-700 px-4 py-3 rounded focus:border-mourafa-gold focus:outline-none">
+<form class="space-y-6"
+onsubmit="event.preventDefault(); alert('Thank you. We will contact you soon.');">
+
+<input type="text" placeholder="Your Name"
+class="w-full bg-mourafa-800 border border-mourafa-700 px-4 py-3 rounded">
+
+<input type="email" placeholder="Email Address"
+class="w-full bg-mourafa-800 border border-mourafa-700 px-4 py-3 rounded">
+
 <button class="w-full py-4 bg-mourafa-gold text-black font-semibold uppercase tracking-widest hover:bg-white transition">
 Subscribe
 </button>
+
 </form>
 
 </div>
+
 </section>
 
-<!-- FOOTER -->
-<footer class="bg-black py-12 border-t border-mourafa-800">
-<div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
-© 2026 Mourafa Tea. All rights reserved.
-</div>
-</footer>
 
+<!-- FOOTER
+<footer class="bg-black py-12 text-center text-gray-500 text-sm border-t border-mourafa-800">
+
+© 2026 Mourafa Tea. All rights reserved.
+
+</footer> -->
+
+
+<!-- SCRIPT -->
+
+<footer class="bg-black py-12 border-t border-natata-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 border-2 border-natata-gold rounded-full flex items-center justify-center">
+                            <span class="font-display font-bold text-natata-gold text-sm">M</span>
+                        </div>
+                        <span class="font-display text-xl font-semibold tracking-widest">MOUARAFA</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        Brewing timeless tea experiences with purity and passion.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-display text-natata-gold mb-4 uppercase tracking-widest text-sm">Models</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">S-Class</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">X-Series</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">GT</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Concepts</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-natata-gold mb-4 uppercase tracking-widest text-sm">Company</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Investors</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-natata-gold mb-4 uppercase tracking-widest text-sm">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookie Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-natata-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-600 text-sm mb-4 md:mb-0">&copy; 2026 MOURAFA TEA. All rights reserved.</p>
+                <p class="text-gray-600 text-sm mb-4 md:mb-0">&copy; Design by Maawa Technologies.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-natata-gold transition-colors">
+                        <span class="sr-only">LinkedIn</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-natata-gold transition-colors">
+                        <span class="sr-only">Twitter</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-natata-gold transition-colors">
+                        <span class="sr-only">Instagram</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
 <script>
-window.addEventListener('scroll', () => {
-const navbar = document.getElementById('navbar');
-if (window.scrollY > 50) {
-navbar.classList.add('bg-black/90','backdrop-blur','py-4');
-navbar.classList.remove('py-6');
-} else {
-navbar.classList.remove('bg-black/90','backdrop-blur','py-4');
-navbar.classList.add('py-6');
-}
-});
 
 document.getElementById('mobile-btn').addEventListener('click', () => {
-document.getElementById('mobile-menu').classList.toggle('hidden');
+
+const menu = document.getElementById('mobile-menu');
+
+menu.classList.toggle('hidden');
+menu.classList.toggle('flex');
+
 });
+
 
 const observer = new IntersectionObserver((entries)=>{
 entries.forEach(entry=>{
@@ -229,6 +347,7 @@ entry.target.classList.add('active');
 },{threshold:0.1});
 
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
 </script>
 
 </body>
